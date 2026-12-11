@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pricing | Keerthana Ramesh</title>
+  <style>
+    :root {
+      --bg: #f7f8fb;
+      --surface: #ffffff;
+      --text: #1d2433;
+      --muted: #4a5568;
+      --accent: #1f5fbf;
+      --border: #d9dee8;
+      --focus: #f2b705;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      color: var(--text);
+      background: var(--bg);
+    }
+    .container { width: min(1000px, 92%); margin: 48px auto; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); text-align: center; margin: 0 0 8px; }
+    .subtitle { text-align: center; color: var(--muted); margin: 0 0 28px; }
+
+    /* Billing toggle */
+    .toggle-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 36px;
+    }
+    .switch {
+      position: relative;
+      width: 60px;
+      height: 34px;
+      padding: 0;
+      border: 0;
+      border-radius: 999px;
+      background: #7a8699;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+    .switch[aria-checked="true"] { background: var(--accent); }
+    .knob {
+      position: absolute;
+      top: 4px;
+      left: 4px;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: #ffffff;
+      transition: transform 0.3s ease;
+    }
+    .switch[aria-checked="true"] .knob { transform: translateX(26px); }
+    .switch:focus-visible,
+    .cta:focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 3px;
+    }
+    .toggle-state { font-weight: 600; min-width: 80px; }
+
+    /* Plan cards */
+    .plans {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: stretch;
+    }
+    @media (min-width: 768px) {
+      .plans { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      padding: 32px 24px 24px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 12px 24px rgba(29, 36, 51, 0.12);
+    }
+    .card.featured { border: 2px solid var(--accent); }
+    .ribbon {
+      position: absolute;
+      top: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 4px 14px;
+      background: var(--accent);
+      color: #ffffff;
+      font-size: 0.85rem;
+      font-weight: 700;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .plan-name { font-size: 1.3rem; font-weight: 700; margin: 0; }
+    .plan-desc { color: var(--muted); margin: 4px 0 16px; }
+    .price { font-size: 2.6rem; font-weight: 700; margin: 0; line-height: 1.2; }
+    .period { display: block; font-size: 0.95rem; color: var(--muted); margin-bottom: 20px; }
+    .features {
+      list-style: none;
+      padding: 0;
+      margin: 0 0 24px;
+      flex-grow: 1;
+    }
+    .features li { padding: 6px 0; border-bottom: 1px solid var(--border); }
+    .features li:last-child { border-bottom: 0; }
+    .cta {
+      min-height: 44px;
+      width: 100%;
+      padding: 0 16px;
+      font: inherit;
+      font-weight: 600;
+      border-radius: 8px;
+      border: 2px solid var(--accent);
+      background: transparent;
+      color: var(--accent);
+      cursor: pointer;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+    .cta:hover { background: var(--accent); color: #ffffff; }
+    .card.featured .cta { background: var(--accent); color: #ffffff; }
+    .card.featured .cta:hover { opacity: 0.9; }
+
+    /* Respect users who turn off motion */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        transition: none !important;
+        animation: none !important;
+      }
+      .card:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <main class="container">
+    <h1>Simple, transparent pricing</h1>
+    <p class="subtitle">Choose the plan that fits your team.</p>
+
+    <div class="toggle-wrap">
+      <span class="toggle-state" id="billing-state">Monthly</span>
+      <button type="button" class="switch" id="billing-toggle" role="switch" aria-checked="false" aria-label="Yearly billing">
+        <span class="knob"></span>
+      </button>
+      <span>Yearly</span>
+    </div>
+
+    <div class="plans">
+
+      <article class="card">
+        <h2 class="plan-name">Starter</h2>
+        <p class="plan-desc">For individuals getting started.</p>
+        <p class="price">$<span class="amount" data-monthly="9" data-yearly="7">9</span></p>
+        <span class="period" data-monthly-label="per month" data-yearly-label="per month, billed yearly">per month</span>
+        <ul class="features">
+          <li>1 project</li>
+          <li>Basic support</li>
+          <li>2 GB storage</li>
+        </ul>
+        <button type="button" class="cta">Choose Starter</button>
+      </article>
+
+      <article class="card featured">
+        <span class="ribbon">Popular</span>
+        <h2 class="plan-name">Pro</h2>
+        <p class="plan-desc">For growing teams that need more.</p>
+        <p class="price">$<span class="amount" data-monthly="19" data-yearly="15">19</span></p>
+        <span class="period" data-monthly-label="per month" data-yearly-label="per month, billed yearly">per month</span>
+        <ul class="features">
+          <li>Unlimited projects</li>
+          <li>Priority support</li>
+          <li>20 GB storage</li>
+        </ul>
+        <button type="button" class="cta">Choose Pro</button>
+      </article>
+
+      <article class="card">
+        <span class="ribbon">Best Value</span>
+        <h2 class="plan-name">Business</h2>
+        <p class="plan-desc">For organisations with advanced needs.</p>
+        <p class="price">$<span class="amount" data-monthly="49" data-yearly="39">49</span></p>
+        <span class="period" data-monthly-label="per month" data-yearly-label="per month, billed yearly">per month</span>
+        <ul class="features">
+          <li>Everything in Pro</li>
+          <li>Admin controls</li>
+          <li>Unlimited storage</li>
+        </ul>
+        <button type="button" class="cta">Choose Business</button>
+      </article>
+
+    </div>
+  </main>
+
+  <script>
+    const toggle = document.getElementById('billing-toggle');
+    const stateLabel = document.getElementById('billing-state');
+    const amounts = document.querySelectorAll('.amount');
+    const periods = document.querySelectorAll('.period');
+
+    let isYearly = false;
+
+    // Update every price and period label from the data attributes in the HTML
+    function render() {
+      amounts.forEach(function (el) {
+        el.textContent = isYearly ? el.dataset.yearly : el.dataset.monthly;
+      });
+      periods.forEach(function (el) {
+        el.textContent = isYearly ? el.dataset.yearlyLabel : el.dataset.monthlyLabel;
+      });
+    }
+
+    toggle.addEventListener('click', function () {
+      isYearly = !isYearly;
+      toggle.setAttribute('aria-checked', String(isYearly));
+      stateLabel.textContent = isYearly ? 'Yearly' : 'Monthly';
+      render();
+    });
+
+    render();
+  </script>
+
+</body>
+</html>
